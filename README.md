@@ -12,14 +12,16 @@ Arduino-ESP32 firmware (PlatformIO) for a **TEC1-12706** Peltier module, **two 1
 
 ## Pin map (defaults in `src/config.h`)
 
-| Signal        | GPIO | Notes |
-|---------------|------|--------|
-| TEC PWM       | 25   | PWM to **MOSFET gate** (through resistor/driver per schematic) |
-| CPU fan PWM   | 26   | **P** wire of 4-pin fan — **not** 12 V |
-| GPU fan PWM   | 27   | **P** wire of 4-pin fan |
-| Cold NTC ADC  | 34   | Divider mid-node (ADC1, input-only pin) |
+Each fan has its own **Plus**, **Minus**, **S**, and **P**. The ESP32 uses **one GPIO per fan** for speed control: the **P** from the CPU fan goes to one pin, the **P** from the GPU fan goes to another (not the same GPIO twice).
 
-**Fans:** **Plus** → 12 V, **Minus** → common GND with ESP32. **P** = PWM control; **S** = tach (optional; not used in this firmware yet).
+| ESP32 GPIO | Connection | Notes |
+|------------|------------|--------|
+| **25** | TEC → MOSFET gate (PWM) | Not the fan **P** lines |
+| **26** | **CPU fan** connector, wire **P** only | That fan’s **Plus/Minus** still go to 12 V / GND |
+| **27** | **GPU fan** connector, wire **P** only | Same: **Plus/Minus** are separate from this GPIO |
+| **34** | NTC divider (cold side) | ADC1, input-only |
+
+**Power for fans:** **Plus** → 12 V, **Minus** → GND (common with ESP32 GND). **S** = tach (optional; not used in this firmware yet).
 
 **NTC:** Example divider: **3V3 — 10 kΩ series — node to GPIO34 — 10 kΩ NTC — GND** (match `NTC_R0_OHMS` / `NTC_SERIES_OHMS` / `NTC_BETA` in `config.h` to your thermistor).
 

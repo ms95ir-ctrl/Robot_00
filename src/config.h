@@ -5,9 +5,9 @@
 // --- Pins (change for your wiring) ---
 // TEC: PWM into N-MOSFET gate driver (low-side or per your schematic).
 static constexpr int PIN_TEC_PWM = 25;
-// 4-pin style fans: PWM control inputs (open-drain / 3.3 V PWM typical).
-static constexpr int PIN_FAN_CPU_PWM = 26;
-static constexpr int PIN_FAN_GPU_PWM = 27;
+// Two separate fans, two separate "P" wires — one GPIO each (do not tie both P to one pin).
+static constexpr int PIN_FAN_CPU_PWM = 26;  // CPU fan connector: wire P → this GPIO
+static constexpr int PIN_FAN_GPU_PWM = 27;  // GPU fan connector: wire P → this GPIO
 // NTC thermistor: mid-node of divider (series resistor to 3V3, NTC to GND).
 static constexpr int PIN_NTC_ADC = 34;  // ADC1, input-only
 
